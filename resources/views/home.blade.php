@@ -76,43 +76,54 @@ $heroPoster = $homeSettings?->hero_poster
 <div class="bg-brandlight overflow-hidden pt-60 pb-60">
     <div class="container counter-sizer">
         <div class="counter-card-wrap">
-            <div class="counter-card style4">
-                <div class="media-body">
-                    <div class="box-icon">
-                        <img src="assets/img/icon/counter-4-1.svg" alt="img">
-                    </div>
-                    <h2 class="box-number text-theme"><span class="counter-number text-theme">850</span>+</h2>
-                    <p class="box-text text-theme">Elegant Apartments</p>
-                </div>
+    <div class="counter-card style4">
+        <div class="media-body">
+            <div class="box-icon">
+                <img src="assets/img/icon/counter-4-1.svg" alt="Dubai Property Transactions">
             </div>
-            <div class="counter-card style4">
-                <div class="media-body">
-                    <div class="box-icon">
-                        <img src="assets/img/icon/counter-4-2.svg" alt="img">
-                    </div>
-                    <h2 class="box-number text-theme"><span class="counter-number text-theme">950</span>+</h2>
-                    <p class="box-text text-theme">Luxury Houses</p>
-                </div>
-            </div>
-            <div class="counter-card style4">
-                <div class="media-body">
-                    <div class="box-icon">
-                        <img src="assets/img/icon/counter-4-3.svg" alt="img">
-                    </div>
-                    <h2 class="box-number text-theme"><span class="counter-number text-theme">18</span>k+</h2>
-                    <p class="box-text text-theme">Satisfied Guests</p>
-                </div>
-            </div>
-            <div class="counter-card style4">
-                <div class="media-body">
-                    <div class="box-icon">
-                        <img src="assets/img/icon/counter-4-4.svg" alt="img">
-                    </div>
-                    <h2 class="box-number text-theme"><span class="counter-number text-theme">2</span>k+</h2>
-                    <p class="box-text text-theme">Happy Owners</p>
-                </div>
-            </div>
+            <h2 class="box-number text-theme">
+                <span class="counter-number text-theme">5.7</span>B+
+            </h2>
+            <p class="box-text text-theme">Property Sales Value</p>
         </div>
+    </div>
+
+    <div class="counter-card style4">
+        <div class="media-body">
+            <div class="box-icon">
+                <img src="assets/img/icon/counter-4-2.svg" alt="Luxury Properties">
+            </div>
+            <h2 class="box-number text-theme">
+                <span class="counter-number text-theme">950</span>+
+            </h2>
+            <p class="box-text text-theme">Properties Successfully Sold</p>
+        </div>
+    </div>
+
+    <div class="counter-card style4">
+        <div class="media-body">
+            <div class="box-icon">
+                <img src="assets/img/icon/counter-4-3.svg" alt="Real Estate Clients">
+            </div>
+            <h2 class="box-number text-theme">
+                <span class="counter-number text-theme">500</span>+
+            </h2>
+            <p class="box-text text-theme">Clients Served</p>
+        </div>
+    </div>
+
+    <div class="counter-card style4">
+        <div class="media-body">
+            <div class="box-icon">
+                <img src="assets/img/icon/counter-4-4.svg" alt="Property Investors">
+            </div>
+            <h2 class="box-number text-theme">
+                <span class="counter-number text-theme">15</span>+
+            </h2>
+            <p class="box-text text-theme">Years of Market Experience</p>
+        </div>
+    </div>
+</div>
     </div>
 </div>
 
