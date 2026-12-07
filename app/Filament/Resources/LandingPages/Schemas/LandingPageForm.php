@@ -30,8 +30,9 @@ class LandingPageForm
                             ->relationship(
                                 name: 'property',
                                 titleAttribute: 'title',
-                                modifyQueryUsing: fn (Builder $query) => $query
+                                modifyQueryUsing: fn(Builder $query) => $query
                                     ->where('is_active', false)
+                                    ->whereDoesntHave('landingPage')
                             )
                             ->searchable()
                             ->preload()
@@ -40,7 +41,8 @@ class LandingPageForm
 
                         Placeholder::make('developer')
                             ->label('Developer')
-                            ->content(fn (Get $get) =>
+                            ->content(
+                                fn(Get $get) =>
                                 Property::with('developer')
                                     ->find($get('property_id'))
                                     ?->developer?->name ?? '—'
@@ -48,7 +50,8 @@ class LandingPageForm
 
                         Placeholder::make('project')
                             ->label('Project')
-                            ->content(fn (Get $get) =>
+                            ->content(
+                                fn(Get $get) =>
                                 Property::with('project')
                                     ->find($get('property_id'))
                                     ?->project?->name ?? '—'
@@ -56,19 +59,21 @@ class LandingPageForm
 
                         Placeholder::make('location')
                             ->label('Location')
-                            ->content(fn (Get $get) =>
+                            ->content(
+                                fn(Get $get) =>
                                 Property::with(['emirate', 'community'])
                                     ->find($get('property_id'))
                                     ?->community?->name
-                                ?? Property::with('emirate')
+                                    ?? Property::with('emirate')
                                     ->find($get('property_id'))
                                     ?->emirate?->name
-                                ?? '—'
+                                    ?? '—'
                             ),
 
                         Placeholder::make('property_type')
                             ->label('Property Type')
-                            ->content(fn (Get $get) =>
+                            ->content(
+                                fn(Get $get) =>
                                 Property::with('propertyType')
                                     ->find($get('property_id'))
                                     ?->propertyType?->name ?? '—'
@@ -82,29 +87,30 @@ class LandingPageForm
                     ->schema([
 
                         TextInput::make('landing_url')
-    ->label('Landing Page URL')
-    ->prefix('https://')
-    ->suffix('.sales-centre.net/')
-    ->placeholder('aldar-dubai')
-    ->formatStateUsing(function (?string $state) {
-        if (blank($state)) {
-            return null;
-        }
+                            ->label('Landing Page URL')
+                            ->prefix('https://')
+                            ->suffix('.sales-centre.net/')
+                            ->placeholder('aldar-dubai')
+                            ->formatStateUsing(function (?string $state) {
+                                if (blank($state)) {
+                                    return null;
+                                }
 
-        $host = parse_url($state, PHP_URL_HOST) ?? $state;
+                                $host = parse_url($state, PHP_URL_HOST) ?? $state;
 
-        return preg_replace(
-            '/\.sales-centre\.net\/?$/i',
-            '',
-            $host
-        );
-    })
-    ->dehydrateStateUsing(fn (?string $state) =>
-        'https://' . trim($state ?? '', '/') . '.sales-centre.net/'
-    )
-    ->required()
-    ->maxLength(100)
-    ->regex('/^[a-z0-9]+(?:-[a-z0-9]+)*$/i'),
+                                return preg_replace(
+                                    '/\.sales-centre\.net\/?$/i',
+                                    '',
+                                    $host
+                                );
+                            })
+                            ->dehydrateStateUsing(
+                                fn(?string $state) =>
+                                'https://' . trim($state ?? '', '/') . '.sales-centre.net/'
+                            )
+                            ->required()
+                            ->maxLength(100)
+                            ->regex('/^[a-z0-9]+(?:-[a-z0-9]+)*$/i'),
 
                         Toggle::make('is_active')
                             ->label('Active')
