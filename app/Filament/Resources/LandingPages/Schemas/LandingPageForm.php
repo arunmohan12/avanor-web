@@ -82,11 +82,29 @@ class LandingPageForm
                     ->schema([
 
                         TextInput::make('landing_url')
-                            ->label('Landing Page URL')
-                            ->placeholder('https://example.sales-centre.net/')
-                            ->url()
-                            ->required()
-                            ->maxLength(255),
+    ->label('Landing Page URL')
+    ->prefix('https://')
+    ->suffix('.sales-centre.net/')
+    ->placeholder('aldar-dubai')
+    ->formatStateUsing(function (?string $state) {
+        if (blank($state)) {
+            return null;
+        }
+
+        $host = parse_url($state, PHP_URL_HOST) ?? $state;
+
+        return preg_replace(
+            '/\.sales-centre\.net\/?$/i',
+            '',
+            $host
+        );
+    })
+    ->dehydrateStateUsing(fn (?string $state) =>
+        'https://' . trim($state ?? '', '/') . '.sales-centre.net/'
+    )
+    ->required()
+    ->maxLength(100)
+    ->regex('/^[a-z0-9]+(?:-[a-z0-9]+)*$/i'),
 
                         Toggle::make('is_active')
                             ->label('Active')
