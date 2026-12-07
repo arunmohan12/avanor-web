@@ -12,7 +12,7 @@ use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
-
+use Illuminate\Database\Eloquent\Relations\HasOne;
 class Property extends Model implements HasMedia
 {
     use HasFactory;
@@ -222,4 +222,9 @@ class Property extends Model implements HasMedia
     {
         return $this->belongsToMany(Amenity::class);
     }
+
+    public function landingPage(): HasOne
+{
+    return $this->hasOne(LandingPage::class);
+}
 }
