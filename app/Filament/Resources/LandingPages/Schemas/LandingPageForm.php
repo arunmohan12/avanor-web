@@ -3,13 +3,14 @@
 namespace App\Filament\Resources\LandingPages\Schemas;
 
 use App\Models\Property;
+use Illuminate\Database\Eloquent\Builder;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\Placeholder;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
-use Filament\Forms\Components\Placeholder;
 
 class LandingPageForm
 {
@@ -19,12 +20,19 @@ class LandingPageForm
             ->components([
 
                 Section::make('Property Selection')
-                    ->description('Select an existing property from Avanor.')
+                    ->description('Select an inactive property from Avanor.')
+                    ->columns(2)
+                    ->columnSpanFull()
                     ->schema([
 
                         Select::make('property_id')
                             ->label('Select Property')
-                            ->relationship('property', 'title')
+                            ->relationship(
+                                name: 'property',
+                                titleAttribute: 'title',
+                                modifyQueryUsing: fn (Builder $query) => $query
+                                    ->where('is_active', false)
+                            )
                             ->searchable()
                             ->preload()
                             ->required()
@@ -48,7 +56,7 @@ class LandingPageForm
 
                         Placeholder::make('location')
                             ->label('Location')
-                            ->content(fn (Get $get) => 
+                            ->content(fn (Get $get) =>
                                 Property::with(['emirate', 'community'])
                                     ->find($get('property_id'))
                                     ?->community?->name
@@ -66,10 +74,11 @@ class LandingPageForm
                                     ?->propertyType?->name ?? '—'
                             ),
 
-                    ])
-                    ->columns(2),
+                    ]),
 
                 Section::make('Landing Page Settings')
+                    ->columns(2)
+                    ->columnSpanFull()
                     ->schema([
 
                         TextInput::make('landing_url')
@@ -90,8 +99,7 @@ class LandingPageForm
                             ->default(0)
                             ->required(),
 
-                    ])
-                    ->columns(2),
+                    ]),
 
             ]);
     }
